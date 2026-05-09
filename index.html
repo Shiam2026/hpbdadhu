@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Universe 🌌❤️</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Cinzel+Decorative:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="stars-bg"></div>
+    <div class="floating-bg" id="floatingBg"></div>
+
+    <audio id="audio1" src="assets/song1.mp3"></audio>
+    <audio id="audio2" src="assets/song2.mp3"></audio>
+    <audio id="audio3" src="assets/song3.mp3"></audio>
+    <audio id="bgMusic" src="assets/bg-music.mp3" loop></audio>
+
+    <div class="setup-container space-card active" id="setupPage">
+      <h1 class="title-font glow-text">Create A Galaxy ✨</h1>
+      <p>Fill this out to generate a secret cosmic link for her.</p>
+
+      <div class="input-group">
+        <label>Her Name / Nickname</label>
+        <input type="text" id="setup-gf" placeholder="Your universe's name" />
+      </div>
+
+      <div class="input-group">
+        <label>Your Name</label>
+        <input type="text" id="setup-bf" placeholder="Your Name" />
+      </div>
+
+      <div class="input-group">
+        <label>Secret Passcode</label>
+        <input
+          type="text"
+          id="setup-pass"
+          placeholder="e.g. 143, her birth year"
+        />
+      </div>
+
+      <div class="input-group">
+        <label>Hint Question</label>
+        <input
+          type="text"
+          id="setup-hint"
+          placeholder="e.g. What is the center of my universe?"
+        />
+      </div>
+
+      <button class="btn-primary" onclick="generateLink()">
+        🚀 Launch Link
+      </button>
+
+      <div id="result-area" class="hidden">
+        <p>Copy this transmission and send it to her:</p>
+        <textarea id="generated-url" readonly></textarea>
+        <button class="btn-secondary" onclick="copyLink()">📋 Copy Link</button>
+      </div>
+    </div>
+
+    <div class="lock-container space-card" id="lockPage">
+      <h1 class="title-font glow-text">Locked in Orbit 🔒</h1>
+      <p>Enter the passcode to unlock the universe.</p>
+
+      <div class="hint-box">
+        <strong>Hint:</strong> <span id="display-hint">...</span>
+      </div>
+
+      <input
+        type="text"
+        id="unlock-pass"
+        class="pass-input"
+        placeholder="Passcode..."
+      />
+      <p id="error-msg" class="error-text hidden">
+        Access Denied! Try again ☄️
+      </p>
+
+      <button class="btn-primary" onclick="checkPassword()">
+        Enter The Galaxy 🌌
+      </button>
+    </div>
+
+    <div class="main-container hidden" id="mainApp">
+      <div class="page space-card" id="page1">
+        <div class="content">
+          <h1 class="title-font glow-text">
+            Welcome, <span id="d-gf-name">Beautiful</span>...
+          </h1>
+          <p>I built an entire universe just to celebrate you. 🌠</p>
+          <div class="img-wrapper neon-border">
+            <img
+              src="assets/photo1.jpg"
+              alt="My Love"
+              onerror="
+                this.src =
+                  'https://placehold.co/300x300/1a1a2e/ffffff?text=Her+Photo'
+              "
+            />
+          </div>
+          <button class="btn-primary" onclick="nextPage(2)">
+            Begin Journey 🚀
+          </button>
+        </div>
+      </div>
+
+      <div class="page space-card" id="page2">
+        <h1 class="title-font glow-text">My Sun & Stars...</h1>
+        <p>
+          They say the universe is infinite, but nothing compares to the space
+          you take up in my heart.
+        </p>
+        <div class="polaroid dark-polaroid">
+          <img
+            src="assets/photo2.jpg"
+            alt="Us"
+            onerror="
+              this.src =
+                'https://placehold.co/250x300/16213e/ffffff?text=Photo+of+Us'
+            "
+          />
+          <div class="caption">My Center of Gravity 🪐</div>
+        </div>
+        <button class="btn-primary" onclick="nextPage(3)">
+          Keep Exploring ➡️
+        </button>
+      </div>
+
+      <div class="page space-card" id="page3">
+        <h1 class="glow-text">The Big Bang 💥</h1>
+        <p>The moment our worlds collided.</p>
+        <img
+          src="assets/photo3.jpg"
+          class="rounded-img shadow-img neon-border"
+          alt="First Meet"
+          onerror="
+            this.src =
+              'https://placehold.co/400x250/0f3460/ffffff?text=Our+Best+Memory'
+          "
+        />
+        <p class="story-text">
+          Everything changed the second you smiled at me. 💫
+        </p>
+        <button class="btn-primary" onclick="nextPage(4)">
+          Our Timeline ➡️
+        </button>
+      </div>
+
+      <div class="page space-card" id="page4">
+        <h1 class="glow-text">Our Constellation ✨</h1>
+        <ul class="timeline space-timeline">
+          <li>
+            <div class="date">First Contact</div>
+            <p>The day my orbit locked onto yours.</p>
+          </li>
+          <li>
+            <div class="date">Supernova Memory</div>
+            <p>When you first pulled my hand to your chest... 💓</p>
+          </li>
+          <li>
+            <div class="date">Present Day</div>
+            <p>Loving you across all dimensions.</p>
+          </li>
+        </ul>
+        <button class="btn-primary" onclick="nextPage(5)">
+          Stellar Gallery ➡️
+        </button>
+      </div>
+
+      <div class="page space-card" id="page5">
+        <h1 class="glow-text">A Million Beautiful Stars ✨</h1>
+        <div class="gallery-grid">
+          <img
+            src="assets/photo4.jpg"
+            alt="Memories"
+            onerror="this.src = 'https://placehold.co/150x150/1a1a2e/fff'"
+          />
+          <img
+            src="assets/photo5.jpg"
+            alt="Memories"
+            onerror="this.src = 'https://placehold.co/150x150/16213e/fff'"
+          />
+          <img
+            src="assets/photo6.jpg"
+            alt="Memories"
+            onerror="this.src = 'https://placehold.co/150x150/0f3460/fff'"
+          />
+          <img
+            src="assets/photo7.jpg"
+            alt="Memories"
+            onerror="this.src = 'https://placehold.co/150x150/533483/fff'"
+          />
+        </div>
+        <button class="btn-primary" onclick="nextPage(6)">
+          Cosmic Frequencies ➡️
+        </button>
+      </div>
+
+      <div class="page space-card" id="page6">
+        <h1 class="glow-text">Songs of Our Universe 🎵</h1>
+        <p>Tap a frequency to play.</p>
+        <div class="music-buttons">
+          <button class="btn-music" onclick="playSong('audio1', this)">
+            🎵 Your Anthem
+          </button>
+          <button class="btn-music" onclick="playSong('audio2', this)">
+            🎸 My Anthem
+          </button>
+          <button class="btn-music" onclick="playSong('audio3', this)">
+            🎹 Our Symphony
+          </button>
+        </div>
+        <button class="btn-stop hidden" id="stopBtn" onclick="stopAllMusic()">
+          ⏹️ Silence Space
+        </button>
+        <br />
+        <button class="btn-primary" onclick="nextPage(7)">
+          A Little Game ➡️
+        </button>
+      </div>
+
+      <div class="page space-card" id="page7">
+        <h1 class="glow-text">Universal Truths 🤔</h1>
+        <p class="quiz-question">What is the most magnetic thing about you?</p>
+        <div class="options-grid">
+          <button class="btn-option" onclick="wrongAnswer(this)">
+            Your Eyes
+          </button>
+          <button
+            class="btn-option correct-answer"
+            onclick="correctAnswer(this)"
+          >
+            Your Beautiful Soul 💫
+          </button>
+          <button class="btn-option" onclick="wrongAnswer(this)">
+            Your Smile
+          </button>
+        </div>
+        <button class="btn-primary hidden" id="quizNext" onclick="nextPage(8)">
+          Next ➡️
+        </button>
+      </div>
+
+      <div class="page space-card" id="page8">
+        <h1 class="glow-text">Why I Orbit You</h1>
+        <div class="reason-box">
+          <p id="reason-display">Tap the button to scan my thoughts...</p>
+        </div>
+        <button class="btn-secondary" onclick="showReason()">
+          Scan Mind 🌌
+        </button>
+        <br /><br />
+        <button class="btn-primary" onclick="nextPage(9)">
+          Your Vouchers ➡️
+        </button>
+      </div>
+
+      <div class="page space-card" id="page9">
+        <h1 class="glow-text">Space Vouchers 🎟️</h1>
+        <p>Redeemable anywhere in the galaxy!</p>
+        <div class="coupon-container">
+          <div class="coupon dark-coupon">One Midnight Drive 🌙</div>
+          <div class="coupon dark-coupon">Unlimited Cuddles 🧸</div>
+          <div class="coupon dark-coupon">Fulfilling your wish ✨</div>
+        </div>
+        <button class="btn-primary" onclick="nextPage(10)">
+          Witness Magic ➡️
+        </button>
+      </div>
+
+      <div class="page space-card" id="page10">
+        <h1 class="glow-text">A Star is Born 🌟</h1>
+        <p>
+          Just like this star, your light reaches me even in the darkest times.
+        </p>
+
+        <div class="galaxy-stage">
+          <div class="core-star"></div>
+          <div class="orbit ring1"></div>
+          <div class="orbit ring2"></div>
+          <div class="orbit ring3"></div>
+          <div class="planet"></div>
+        </div>
+
+        <p style="margin-top: 30px">You are my brightest light.</p>
+        <button class="btn-primary" onclick="nextPage(11)">
+          Our Future ➡️
+        </button>
+      </div>
+
+      <div class="page space-card" id="page11">
+        <h1 class="glow-text">Mission Log 🛸</h1>
+        <ul class="bucket-list-styled">
+          <li>✅ Find my soulmate 💫</li>
+          <li>⬜ Travel the world together 🌍</li>
+          <li>⬜ Marry You 💍</li>
+          <li>⬜ Love you until the stars burn out ✨</li>
+        </ul>
+        <button class="btn-primary" onclick="nextPage(13)">
+          Secret Logs ➡️
+        </button>
+      </div>
+
+      <div class="page space-card" id="page13">
+        <h1 class="glow-text">Emergency Transmissions 📡</h1>
+        <p>Tap a card to decode the message.</p>
+
+        <div class="mood-selection">
+          <div
+            class="flip-card-container"
+            onclick="this.classList.toggle('flipped')"
+          >
+            <div class="flip-card-inner">
+              <div class="flip-card-front mood-btn sad">🌧️<br />Sad</div>
+              <div class="flip-card-back sad-back">
+                <p>I'll always be your shelter. Call me. 💙</p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="flip-card-container"
+            onclick="this.classList.toggle('flipped')"
+          >
+            <div class="flip-card-inner">
+              <div class="flip-card-front mood-btn missing">
+                🔭<br />Missing Me
+              </div>
+              <div class="flip-card-back missing-back">
+                <p>Look at the moon. We are looking at the same one. 🌙</p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="flip-card-container"
+            onclick="this.classList.toggle('flipped')"
+          >
+            <div class="flip-card-inner">
+              <div class="flip-card-front mood-btn mad">☄️<br />Mad at Me</div>
+              <div class="flip-card-back mad-back">
+                <p>I'm so sorry my love. Please forgive this fool? 🥺</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-primary" onclick="nextPage(14)">
+          My Final Vow ➡️
+        </button>
+      </div>
+
+      <div class="page space-card" id="page14">
+        <h1 class="glow-text">My Cosmic Promise 📜</h1>
+        <div class="long-letter dark-letter">
+          <p>My Dearest <span class="d-gf-name-text">Love</span>,</p>
+          <p>
+            Out of billions of galaxies, millions of stars, and billions of
+            people, I somehow found you. You are my greatest discovery.
+          </p>
+          <p>
+            I promise to love you fiercely, to protect our bond, and to choose
+            you in every lifetime and every universe.
+          </p>
+          <p>Forever yours,<br /><strong id="d-bf-name">Your Name</strong></p>
+        </div>
+        <button class="btn-primary" onclick="nextPage(15)">
+          One Last Thing ➡️
+        </button>
+      </div>
+
+      <div class="page space-card" id="page15">
+        <h1 class="title-font glow-text big-question">
+          Will you orbit with me forever? 🌌❤️
+        </h1>
+
+        <div
+          class="proposal-buttons"
+          style="
+            position: relative;
+            height: 200px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+          "
+        >
+          <button class="btn-yes" onclick="finalSuccess()">
+            YES, To Infinity! 🚀
+          </button>
+
+          <button
+            id="runaway-btn"
+            onmouseover="moveButton(this)"
+            onclick="moveButton(this)"
+          >
+            No Way 🛸
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="success-overlay" class="hidden dark-overlay">
+      <h1 class="title-font success-title glow-text">I KNEW IT! 🎉</h1>
+      <p class="success-text">To Infinity and Beyond, My Love! 🌌</p>
+
+      <div class="final-buttons-container">
+        <button class="btn-primary special-btn" onclick="sendLoves()">
+          ✨ Trigger Supernova ✨
+        </button>
+        <button class="btn-secondary special-btn" onclick="restartExperience()">
+          🔄 Restart Journey
+        </button>
+      </div>
+      <p class="copyright-text">© Created By MD Arman Uddin Shiam</p>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
